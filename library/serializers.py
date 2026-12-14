@@ -93,11 +93,13 @@ class BookIssueSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {'book_id': 'Нет свободных экземпяров этой книги.'}
                 )
-            raise attrs
+            return attrs
 
 
 class RegisterSerializer(serializers.ModelSerializer):
     """Сериалайзер регистрации пользователя."""
+    password =serializers.CharField(write_only=True, min_length=6)
+    password2 =serializers.CharField(write_only=True, min_length=6)
     class Meta:
         model = User
         fields = ['password', 'password2', 'username', 'email',
@@ -108,6 +110,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         """Проверка совпадения паролей."""
         if attrs['password'] != attrs['password2']:
             raise serializers.ValidationError({'password': 'Пароли не совпадают!'})
+        return attrs
 
     def create(self, validated_data):
         """Создание пользователя с хэшированием пароля."""
