@@ -1,6 +1,3 @@
-from math import trunc
-
-from django.contrib.postgres.aggregates import BoolOr
 from rest_framework import serializers
 from  .models import User, Author, Genre, Book, BookIssue
 
@@ -40,8 +37,10 @@ class BookSerializer(serializers.ModelSerializer):
         write_only=True,
         required=False,
     )
+    genre_name = serializers.CharField(source='genre.name', read_only=True)
     is_available = serializers.BooleanField(read_only=True)
-    issued_count = serializers.ImageField(read_only=True)
+    issued_count = serializers.IntegerField(read_only=True)
+
 
     class Meta:
         model = Book
