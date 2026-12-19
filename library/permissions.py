@@ -1,4 +1,4 @@
-from rest_framework.permissions import BasePermission, SAFE_METHODS
+from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
 class IsLibraryOrReadOnly(BasePermission):
@@ -12,4 +12,6 @@ class IsLibraryOrReadOnly(BasePermission):
         if request.method in SAFE_METHODS:
             return True
 
-        return request.user.is_staff or getattr(request.user, 'role', None) == 'librarian'
+        return (
+            request.user.is_staff or getattr(request.user, "role", None) == "librarian"
+        )
