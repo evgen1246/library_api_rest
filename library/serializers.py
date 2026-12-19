@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from  .models import User, Author, Genre, Book, BookIssue
+from django.utils import timezone
+from datetime import timedelta
 
 
 class AuthorSerializer(serializers.ModelSerializer):
@@ -88,11 +90,29 @@ class BookIssueSerializer(serializers.ModelSerializer):
         """Общая валидация"""
         if self.instance is None:
             book = attrs.get('book')
+            user = attrs.get('user')
+
             if book and not book.is_available:
                 raise serializers.ValidationError(
                     {'book_id': 'Нет свободных экземпяров этой книги.'}
                 )
+            if book and user:
+                already = BookIssue.objects.all().filter(
+                    book=book, user=user, returned_at__isnull=True
+                ).exists()
+                if already:
+                    raise serializers.ValidationError(
+                        {'book_if':'У этого пользователя уже есть активная выдача книги.'}
+                    )
+
             return attrs
+    def create(self, validated_data):
+        """При создании выдачи если due_date не передан - ставим issued_at +14 дней"""
+
+        if not validated_data.get('due_date'):
+            validated_data['due_date'] = (timezone.now().date() + timedelta(days=14))
+            return super().create(validated_data)
+
 
 
 class RegisterSerializer(serializers.ModelSerializer):

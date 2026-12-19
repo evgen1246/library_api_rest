@@ -149,7 +149,7 @@ class Book(models.Model):
     @property
     def is_available(self):
         """True, если есть хотя бы 1 свободный экземпляр"""
-        return (self.total_copie - self.issued_count) > 0
+        return (self.total_copies - self.issued_count) > 0
 
 
 class BookIssue(models.Model):
@@ -171,7 +171,7 @@ class BookIssue(models.Model):
         auto_now_add=True,
         verbose_name='Дата выдачи'
     )
-    due_data = models.DateField(
+    due_date = models.DateField(
         null=True,
         blank=True,
         verbose_name='Срок возврата'
