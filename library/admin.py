@@ -23,14 +23,14 @@ class CustomUserAdmin(UserAdmin):
 @admin.register(Author)
 class AuthorAdmin(admin.ModelAdmin):
     list_display = ("last_name", "first_name", "birth_date")
-    filter_display = ("last_name", "first_name")
+    search_fields = ("last_name", "first_name")
 
 
 # Жанр ================================
 @admin.register(Genre)
 class GenreAdmin(admin.ModelAdmin):
     list_display = ("name",)
-    filter_display = ("name",)
+    search_fields = ("name",)
 
 
 # Книги================================

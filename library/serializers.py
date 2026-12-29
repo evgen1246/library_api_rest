@@ -119,7 +119,7 @@ class BookIssueSerializer(serializers.ModelSerializer):
 
             if book and not book.is_available:
                 raise serializers.ValidationError(
-                    {"book_id": "Нет свободных экземпяров этой книги."}
+                    {"book_id": "Нет свободных экземпляров этой книги."}
                 )
             if book and user:
                 already = (
@@ -130,22 +130,22 @@ class BookIssueSerializer(serializers.ModelSerializer):
                 if already:
                     raise serializers.ValidationError(
                         {
-                            "book_if": "У этого пользователя уже есть активная выдача книги."
+                            "book_id": "У этого пользователя уже есть активная выдача книги."
                         }
                     )
 
-            return attrs
+        return attrs
 
     def create(self, validated_data):
         """При создании выдачи если due_date не передан - ставим issued_at +14 дней"""
 
         if not validated_data.get("due_date"):
             validated_data["due_date"] = timezone.now().date() + timedelta(days=14)
-            return super().create(validated_data)
+        return super().create(validated_data)
 
 
 class RegisterSerializer(serializers.ModelSerializer):
-    """Сериалайзер регистрации пользователя."""
+    """Сериализатор регистрации пользователя."""
 
     password = serializers.CharField(write_only=True, min_length=6)
     password2 = serializers.CharField(write_only=True, min_length=6)
@@ -159,7 +159,6 @@ class RegisterSerializer(serializers.ModelSerializer):
             "email",
             "first_name",
             "last_name",
-            "role",
         ]
 
     def validate(self, attrs):

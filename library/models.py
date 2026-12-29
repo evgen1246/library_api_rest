@@ -1,10 +1,10 @@
 # Здесь будут описаны все сущности библиотеки: пользователи, авторы, жанры, книги, и факты выдачи книг.
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils import timezone
+
 
 # Кастомная модель пользователя.
-
-
 class User(AbstractUser):
     """Кастомный пользователь библиотеки."""
 
@@ -45,9 +45,7 @@ class Author(models.Model):
     first_name = models.CharField(max_length=100, verbose_name="Имя")
     last_name = models.CharField(max_length=100, verbose_name="Фамилия")
     bio = models.TextField(null=True, blank=True, verbose_name="Биография")
-    birth_date = models.DateTimeField(
-        null=True, blank=True, verbose_name="Дата рождения"
-    )
+    birth_date = models.DateField(null=True, blank=True, verbose_name="Дата рождения")
 
     class Meta:
         verbose_name = "Автор"
@@ -156,10 +154,9 @@ class BookIssue(models.Model):
     @property
     def is_overdue(self):
         """True, если книга не возвращена и срок возврата уже прошёл."""
-        from django.utils import timezone
 
         if self.returned_at is not None:
             return False
-        if self.due_data is not None:
+        if self.due_date is None:
             return False
-        return timezone.now().date() > self.due_data
+        return timezone.now().date() > self.due_date

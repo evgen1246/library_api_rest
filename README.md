@@ -7,7 +7,7 @@ REST API для управления библиотекой (дипломный 
 
     library_api_rest/
     ├── library_api_rest/   # настройки проекта (settings, urls)
-    ├── library/            # приложение (models, serializers, views, tests)
+    ├── library/            # приложение (models, serializers, views)
     ├── Dockerfile
     ├── docker-compose.yml
     ├── pyproject.toml
@@ -49,11 +49,9 @@ REST API для управления библиотекой (дипломный 
 - `GET /api/issues/my/` — мои выдачи
 
 ## Права доступа
+Публичная регистрация (/api/register/) всегда создаёт пользователя с ролью reader.
+Библиотекари назначаются администратором в админке.
 
 - **reader** (читатель): чтение книг/авторов, просмотр своих выдач.
 - **librarian** (библиотекарь): создание/редактирование/удаление книг и авторов, выдача и возврат книг.
 
-## Тесты и линтер
-
-    docker compose exec web python manage.py test library
-    docker compose exec web flake8 library library_api_rest

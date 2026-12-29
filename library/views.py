@@ -1,6 +1,6 @@
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import filters, generics, permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -9,13 +9,8 @@ from rest_framework.response import Response
 from .filters import BookFilter
 from .models import Author, Book, BookIssue, User
 from .permissions import IsLibraryOrReadOnly
-from .serializers import (
-    AuthorSerializer,
-    BookIssueSerializer,
-    BookSerializer,
-    RegisterSerializer,
-    UserSerializer,
-)
+from .serializers import (AuthorSerializer, BookIssueSerializer,
+                          BookSerializer, RegisterSerializer, UserSerializer)
 
 
 # Регистрация
@@ -95,15 +90,15 @@ class BookViewSet(viewsets.ModelViewSet):
 
 class BookIssueViewSet(viewsets.ModelViewSet):
     """
-    GET  api/issue/ -список выдач
-    POST api/issue/ -выдать книгу(библиотекарь)
-    GET api/issue/{id}/ -одна выдача
-    PUT api/issue/{id}/ -полностью обновить выдачу(библиотекарь)
-    PATCH api/issue/{id}/ - частично обновить выдачу(библиотекарь)
-    DELETE api/issue/{id}/ -удалить выдачу(библиотекарь)
+    GET  api/issues/ -список выдач
+    POST api/issues/ -выдать книгу(библиотекарь)
+    GET api/issues/{id}/ -одна выдача
+    PUT api/issues/{id}/ -полностью обновить выдачу(библиотекарь)
+    PATCH api/issues/{id}/ - частично обновить выдачу(библиотекарь)
+    DELETE api/issues/{id}/ -удалить выдачу(библиотекарь)
 
-    POST api/issue/{id}/return/ - вернуть книгу (библиотекарь)
-    GET api/issue/my/ - мои выдачи (текущий пользователь)
+    POST api/issues/{id}/return/ - вернуть книгу (библиотекарь)
+    GET api/issues/my/ - мои выдачи (текущий пользователь)
     """
 
     queryset = BookIssue.objects.all().order_by("-issued_at")
@@ -154,8 +149,8 @@ class BookIssueViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
 
     @extend_schema(
-        summary="Вернуть книгу.",
-        description="Устанавливает дату возврата(returned_at = now). Только библиотекарь.",
+        summary="Мои выдачи.",
+        description="Возвращает выдачи текущего пользователя",
         responses={200: BookIssueSerializer(many=True)},
     )
     @action(detail=False, methods=["get"], url_path="my")
