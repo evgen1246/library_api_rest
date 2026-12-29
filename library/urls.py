@@ -1,13 +1,8 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .views import (
-    AuthorViewSet,
-    BookIssueViewSet,
-    BookViewSet,
-    RegisterView,
-    UserViewSet,
-)
+from .views import (AuthorViewSet, BookIssueViewSet, BookViewSet, RegisterView,
+                    UserViewSet)
 
 router = DefaultRouter()
 router.register(r"users", UserViewSet, basename="user")

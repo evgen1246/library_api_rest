@@ -1,11 +1,7 @@
 from datetime import timedelta
-from email.policy import default
 from pathlib import Path
 
-import django_filters.rest_framework
-import rest_framework.permissions
 from decouple import config
-from rest_framework.settings import DEFAULTS
 
 AUTH_USER_MODEL = "library.User"
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -108,13 +104,10 @@ MAILERS = {
 
 
 REST_FRAMEWORK = {
-
-    "DEFAULT_PAGINATION_CLASS":'rest_framework.paginationPageNumberPagination',
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 10,
-
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
-
     ),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_FILTER_BACKENDS": (
@@ -134,5 +127,5 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Library API",
     "DESCRIPTION": "REST API для управления библиотекой",
     "VERSION": "1.0.0",
-    "SERV_INCLUDE_SCHEMA": False,
+    "SERVE_INCLUDE_SCHEMA": False,
 }
